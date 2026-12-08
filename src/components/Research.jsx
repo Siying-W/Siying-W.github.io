@@ -40,8 +40,15 @@ const PaperActions = ({ abstract, keywords, children }) => {
             onClick={() => setShowAbstract((isOpen) => !isOpen)}
             className="text-primary-600 dark:text-primary-400 hover:text-primary-900 dark:hover:text-primary-300 font-medium transition-all duration-300 inline-flex items-center gap-2 relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:bg-primary-600 dark:after:bg-primary-400 after:transition-all after:duration-300 after:w-0 hover:after:w-full pb-1"
           >
-            {showAbstract ? 'Hide Abstract' : 'Show Abstract'}
-            {showAbstract ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+            <span className="grid justify-items-center">
+              <span className={`col-start-1 row-start-1 ${showAbstract ? 'invisible' : ''}`}>
+                Show Abstract
+              </span>
+              <span className={`col-start-1 row-start-1 ${showAbstract ? '' : 'invisible'}`}>
+                Hide Abstract
+              </span>
+            </span>
+            {showAbstract ? <ChevronUp aria-hidden="true" className="w-4 h-4" /> : <ChevronDown aria-hidden="true" className="w-4 h-4" />}
           </button>
         )}
       </div>
@@ -55,7 +62,7 @@ const PaperActions = ({ abstract, keywords, children }) => {
           }`}
         >
           <div className="overflow-hidden">
-            <div className="mt-4 p-4 bg-gray-50/80 dark:bg-dark-800/60 backdrop-blur-sm rounded-lg border border-gray-200/50 dark:border-dark-600/30">
+            <div className="mt-4 p-4 max-sm:px-1 text-left bg-gray-50/80 dark:bg-dark-800/60 backdrop-blur-sm rounded-lg border border-gray-200/50 dark:border-dark-600/30">
               <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
                 {abstract}
               </p>
@@ -94,10 +101,10 @@ const Research = () => {
           </p>
         </div>
 
-        <div className="space-y-12">
+        <div className="space-y-12 max-sm:-mx-4">
           {/* Publications */}
-          <div ref={setCardRef(0)} className="stagger-item glass-card p-8">
-            <div className="flex flex-col sm:flex-row items-start gap-4 mb-6">
+          <div ref={setCardRef(0)} className="stagger-item glass-card p-8 max-sm:px-1">
+            <div className="flex flex-col sm:flex-row sm:items-start gap-4 mb-6">
               <div className="p-3 bg-green-100/80 dark:bg-green-900/30 backdrop-blur-sm rounded-full flex-shrink-0 self-center sm:self-start">
                 <FileText className="w-6 h-6 text-green-600 dark:text-green-400" />
               </div>
@@ -125,8 +132,8 @@ const Research = () => {
           </div>
 
           {/* Job Market Paper */}
-          <div ref={setCardRef(1)} className="stagger-item glass-card p-8">
-            <div className="flex flex-col sm:flex-row items-start gap-4 mb-6">
+          <div ref={setCardRef(1)} className="stagger-item glass-card p-8 max-sm:px-1">
+            <div className="flex flex-col sm:flex-row sm:items-start gap-4 mb-6">
               <div className="p-3 bg-blue-100/80 dark:bg-blue-900/30 backdrop-blur-sm rounded-full flex-shrink-0 self-center sm:self-start">
                 <Award className="w-6 h-6 text-blue-600 dark:text-blue-400" />
               </div>
@@ -178,8 +185,8 @@ const Research = () => {
 
           {/* Work in Progress */}
           {workInProgress.map(({ title, coauthors, note, abstract, keywords }, index) => (
-            <div key={title} ref={setCardRef(index + 2)} className="stagger-item glass-card p-8">
-              <div className="flex flex-col sm:flex-row items-start gap-4">
+            <div key={title} ref={setCardRef(index + 2)} className="stagger-item glass-card p-8 max-sm:px-1">
+              <div className="flex flex-col sm:flex-row sm:items-start gap-4">
                 <div className="p-3 bg-purple-100/80 dark:bg-purple-900/30 backdrop-blur-sm rounded-full flex-shrink-0 self-center sm:self-start">
                   <TrendingUp className="w-6 h-6 text-purple-600 dark:text-purple-400" />
                 </div>
